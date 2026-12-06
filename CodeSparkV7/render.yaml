@@ -1,0 +1,12 @@
+# Render Blueprint: New + > Blueprint > pick this repository.
+services:
+  - type: web
+    name: codespark
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: TEACHER_PASSWORD
+        sync: false   # Render akan minta anda taip kata laluan guru
